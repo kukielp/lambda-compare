@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lambda Compare: Rust vs Python</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Lambda Compare: Rust vs Python</h1>
+        <p class="subtitle">Processing 50,000 event registrations — real-time streaming benchmark</p>
+    </header>
+
+    <section class="controls">
+        <div class="memory-selector">
+            <label>Memory / vCPU:</label>
+            <button class="mem-btn active" onclick="setMemory(128)">128 MB<span class="vcpu">0.07 vCPU</span></button>
+            <button class="mem-btn" onclick="setMemory(1024)">1024 MB<span class="vcpu">0.58 vCPU</span></button>
+            <button class="mem-btn" onclick="setMemory(4096)">4096 MB<span class="vcpu">2.3 vCPU</span></button>
+            <button class="mem-btn" onclick="setMemory(10240)">10240 MB<span class="vcpu">5.8 vCPU</span></button>
+            <span id="mem-status" class="mem-status"></span>
+        </div>
+        <div class="button-group">
+            <button id="btn-warmup" onclick="warmUp()">Warm Up</button>
+            <button id="btn-run-all" onclick="runAll()">Run All Tests</button>
+            <button id="btn-verify" onclick="verify()">Verify Data</button>
+        </div>
+        <div class="button-group">
+            <button class="rust" onclick="runTest('rust', 'csv')">Rust + CSV</button>
+            <button class="rust" onclick="runTest('rust', 'json')">Rust + JSON</button>
+            <button class="python" onclick="runTest('python', 'csv')">Python + CSV</button>
+            <button class="python" onclick="runTest('python', 'json')">Python + JSON</button>
+        </div>
+    </section>
+
+    <section class="panels">
+        <div class="panel rust-panel">
+            <h2>Rust Lambda</h2>
+            <div class="test-result" id="rust-csv">
+                <h3>CSV</h3>
+                <div class="progress-bar"><div class="fill" id="rust-csv-bar"></div></div>
+                <div class="stats" id="rust-csv-stats">Waiting...</div>
+                <div class="log" id="rust-csv-log"></div>
+            </div>
+            <div class="test-result" id="rust-json">
+                <h3>JSON</h3>
+                <div class="progress-bar"><div class="fill" id="rust-json-bar"></div></div>
+                <div class="stats" id="rust-json-stats">Waiting...</div>
+                <div class="log" id="rust-json-log"></div>
+            </div>
+            <button class="show-code-btn" onclick="toggleCode('rust')">Show Code</button>
+            <div class="code-panel" id="rust-code" style="display:none;"></div>
+        </div>
+
+        <div class="panel python-panel">
+            <h2>Python Lambda</h2>
+            <div class="test-result" id="python-csv">
+                <h3>CSV</h3>
+                <div class="progress-bar"><div class="fill" id="python-csv-bar"></div></div>
+                <div class="stats" id="python-csv-stats">Waiting...</div>
+                <div class="log" id="python-csv-log"></div>
+            </div>
+            <div class="test-result" id="python-json">
+                <h3>JSON</h3>
+                <div class="progress-bar"><div class="fill" id="python-json-bar"></div></div>
+                <div class="stats" id="python-json-stats">Waiting...</div>
+                <div class="log" id="python-json-log"></div>
+            </div>
+            <button class="show-code-btn" onclick="toggleCode('python')">Show Code</button>
+            <div class="code-panel" id="python-code" style="display:none;"></div>
+        </div>
+    </section>
+
+    <section class="verification" id="verify-section" style="display:none;">
+        <div id="verify-result"></div>
+    </section>
+
+    <section class="results" id="results-section" style="display:none;">
+        <h2>Results Summary</h2>
+        <table id="results-table">
+            <thead>
+                <tr>
+                    <th>Test</th>
+                    <th>Memory</th>
+                    <th>Total Time</th>
+                    <th>Avg/1000 Records</th>
+                    <th>Download</th>
+                    <th>Parse</th>
+                    <th>Est. Cost</th>
+                </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+        </table>
+        <div id="savings-summary"></div>
+    </section>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

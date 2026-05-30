@@ -1,0 +1,34 @@
+# --- Generated / deploy-specific (contains live account endpoints) ---
+cdk/outputs.json
+ui/config.js
+
+# --- Generated test data (regenerate with data/generate_data.py) ---
+data/registrations.csv
+data/registrations.json
+
+# --- CDK build artifacts ---
+cdk/cdk.out/
+.cdk.staging/
+
+# --- Rust build output ---
+target/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Node ---
+node_modules/
+
+# --- Local tooling / session artifacts ---
+.claude/settings.local.json
+.playwright-mcp/
+step*.png
+
+# --- The published blog site is its own separate repo ---
+blog.kukiel.dev/
+
+# --- OS ---
+.DS_Store

@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f1419;
+    color: #e7e9ea;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #71767b;
+    font-size: 1.1rem;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.memory-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.memory-selector label {
+    font-weight: 600;
+    color: #71767b;
+    margin-right: 0.5rem;
+}
+
+.mem-btn {
+    background: #2f3336;
+    color: #e7e9ea;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.mem-btn .vcpu {
+    font-size: 0.7rem;
+    color: #71767b;
+}
+
+.mem-btn.active {
+    background: #7856ff;
+    color: #fff;
+}
+
+.mem-btn.active .vcpu {
+    color: #c4b5fd;
+}
+
+.mem-status {
+    font-size: 0.85rem;
+    color: #71767b;
+    margin-left: 0.5rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#btn-warmup {
+    background: #536471;
+    color: #fff;
+}
+
+#btn-run-all {
+    background: #7856ff;
+    color: #fff;
+}
+
+button.rust {
+    background: #f97316;
+    color: #fff;
+}
+
+button.python {
+    background: #3b82f6;
+    color: #fff;
+}
+
+.panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.panel {
+    background: #1a1f25;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #2f3336;
+}
+
+.rust-panel {
+    border-top: 3px solid #f97316;
+}
+
+.python-panel {
+    border-top: 3px solid #3b82f6;
+}
+
+.panel h2 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.test-result {
+    margin-bottom: 1.5rem;
+}
+
+.test-result h3 {
+    font-size: 0.95rem;
+    color: #71767b;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 24px;
+    background: #2f3336;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar .fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.rust-panel .fill {
+    background: linear-gradient(90deg, #f97316, #fb923c);
+}
+
+.python-panel .fill {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.stats {
+    font-size: 0.9rem;
+    color: #71767b;
+    margin-bottom: 0.5rem;
+}
+
+.stats.active {
+    color: #e7e9ea;
+}
+
+.log {
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #536471;
+    max-height: 120px;
+    overflow-y: auto;
+    line-height: 1.6;
+}
+
+.log .entry {
+    padding: 2px 0;
+    border-bottom: 1px solid #2f3336;
+}
+
+.results {
+    background: #1a1f25;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #2f3336;
+}
+
+.results h2 {
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #2f3336;
+}
+
+th {
+    color: #71767b;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+td {
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.9rem;
+}
+
+tr.rust-row td:first-child {
+    color: #f97316;
+}
+
+tr.python-row td:first-child {
+    color: #3b82f6;
+}
+
+#btn-verify {
+    background: #22c55e;
+    color: #fff;
+}
+
+.verification {
+    background: #1a1f25;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #2f3336;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.verify-pass {
+    color: #22c55e;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.verify-fail {
+    color: #ef4444;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#savings-summary {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #0f2e1a;
+    border: 1px solid #22c55e;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-align: center;
+    color: #22c55e;
+}
+
+.show-code-btn {
+    background: #2f3336;
+    color: #71767b;
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem;
+    margin-top: 0.5rem;
+}
+
+.show-code-btn:hover {
+    color: #e7e9ea;
+}
+
+.code-panel {
+    margin-top: 1rem;
+    background: #0d1117;
+    border: 1px solid #2f3336;
+    border-radius: 8px;
+    overflow: auto;
+    max-height: 500px;
+}
+
+.code-panel pre {
+    margin: 0;
+    padding: 1rem;
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #c9d1d9;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.code-panel .line-number {
+    display: inline-block;
+    width: 3ch;
+    text-align: right;
+    margin-right: 1.5ch;
+    color: #484f58;
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    .panels {
+        grid-template-columns: 1fr;
+    }
+}
